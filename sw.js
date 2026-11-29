@@ -27,6 +27,7 @@ async function fonte(req){
 self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
   const u=new URL(req.url);
+  if(u.pathname.includes('/oriente-medio/'))return; // o outro jogo, na pasta oriente-medio, tem o próprio service worker
   if(u.origin===location.origin){
     if(req.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('/index.html')){e.respondWith(pagina(req));return;}
     if(/\.(mp3|png|jpg|webmanifest)$/.test(u.pathname)){e.respondWith(guardado(req).catch(()=>Response.error()));return;}
