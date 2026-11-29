@@ -1,0 +1,6 @@
+liteira https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Alberto_Henschel_-_Homem_na_liteira%2C_Bahia.jpg/960px-Alberto_Henschel_-_Homem_na_liteira%2C_Bahia.jpg
+calixto https://upload.wikimedia.org/wikipedia/commons/7/7e/Benedito_Calixto_-_Proclama%C3%A7%C3%A3o_da_Rep%C3%BAblica%2C_1893.jpg
+gaensly https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Guilherme_Gaensly_-_S%C3%A3o_Paulo_-_Terreiro_e_embarque_de_Caf%C3%A9%2C_Acervo_do_Museu_Paulista_da_USP.jpg/960px-Guilherme_Gaensly_-_S%C3%A3o_Paulo_-_Terreiro_e_embarque_de_Caf%C3%A9%2C_Acervo_do_Museu_Paulista_da_USP.jpg
+aurea https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Missa_campal_celebrada_em_a%C3%A7%C3%A3o_de_gra%C3%A7as_pela_Aboli%C3%A7%C3%A3o_da_Escravatura_no_Brasil%2C_1888.jpg/960px-Missa_campal_celebrada_em_a%C3%A7%C3%A3o_de_gra%C3%A7as_pela_Aboli%C3%A7%C3%A3o_da_Escravatura_no_Brasil%2C_1888.jpg
+patria https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Pedro_Bruno_-_A_P%C3%A1tria.jpg/960px-Pedro_Bruno_-_A_P%C3%A1tria.jpg
+manifesto https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/A-republica-3-12-1870.jpg/960px-A-republica-3-12-1870.jpg
