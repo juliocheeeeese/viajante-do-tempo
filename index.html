@@ -1553,7 +1553,7 @@ function drawDialog(cid){
   openModal(`<button class="btn x">Encerrar conversa</button><h3>${c.nome}</h3>
    <span class="tag ${c.real?'real':'fic'}">${c.real?'Pessoa real · falas imaginadas':'Personagem fictício'}</span><span class="tip">${c.papel}</span>
    <div class="dlg"><div class="portrait">${portrait(PEOPLE[c.p])}</div>
-   <div style="min-width:0"><div class="log" id="log">${dlgLog.map(e=>(e.q?`<p class="me">Você: ${esc(e.q)}</p>`:'')+`<p class="them">${mk(e.a)}</p>`).join('')}</div>
+   <div style="min-width:0"><div class="log" id="log">${dlgLog.slice(-1).map(e=>(e.q?`<p class="me">Você: ${esc(e.q)}</p>`:'')+`<p class="them">${mk(e.a)}</p>`).join('')}</div>
    <div class="opts">${opts.map(o=>`<button class="opt${S.flags['asked_'+o.id]?' asked':''}" data-o="${o.id}">${esc(o.q)}</button>`).join('')}${!opts.length?'<p class="tip">Você já fez todas as perguntas.</p>':''}${feitas?`<button class="btn" id="dlgRever">${dlgRever?'Esconder perguntas já feitas':'Rever perguntas já feitas ('+feitas+')'}</button>`:''}</div>
    <div class="toolrow" style="align-items:center"><button class="btn" id="replay"${S.voz!==false?'':' hidden'}>Ouvir de novo</button><span class="tip">Clique nos trechos sublinhados para anotar pistas.</span></div></div></div>`);
   const lg=$('#log');lg.scrollTop=lg.scrollHeight;
