@@ -489,6 +489,7 @@ body.mapa #bSom::before{content:"⚙";font-size:1.15rem}
 @keyframes chrFala{50%{transform:translateY(-2px) scale(1.01,.99)}}
 @keyframes chrFalaG{0%,100%{transform:none}30%{transform:rotate(-1.5deg)}65%{transform:rotate(1.5deg)}}
 .docbtns{margin:8px 0 0}
+#dlgRever{align-self:flex-start;margin-top:4px;font-size:.9em;opacity:.85}
 /* telas de toque (celular): sem filtros que o navegador recalcula a cada quadro */
 @media (pointer:coarse){.gato{filter:none!important}.stage g[filter]{filter:none}}
 /* ---------- MODO APP NO CELULAR: celular deitado, a cena ocupa a tela inteira e os controles flutuam por cima ---------- */
@@ -1492,23 +1493,27 @@ function closeModal(){calar();modal.hidden=true;modal.innerHTML='';if(revPend){c
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();});
 
-let dlgLog=[];
+let dlgLog=[],dlgRever=false;
 function openDialog(cid,first){
-  const c=CHARS[cid];dlgLog=[{a:c.intro}];
+  const c=CHARS[cid];dlgLog=[{a:c.intro}];dlgRever=false;
   if(first){dlgLog.push({q:first.q,a:first.a});if(first.set){S.flags[first.set]=1;save();}}
   drawDialog(cid);falar(dlgLog[dlgLog.length-1].a,cid);
 }
 function drawDialog(cid){
   const c=CHARS[cid];
-  const opts=c.op.filter(o=>(!o.req||S.flags[o.req])&&!(o.hideIf&&S.flags[o.hideIf]));
+  const todas=c.op.filter(o=>(!o.req||S.flags[o.req])&&!(o.hideIf&&S.flags[o.hideIf]));
+  /* pergunta já feita some da lista; dá para trazê-las de volta com "Rever perguntas já feitas" */
+  const feitas=todas.filter(o=>S.flags['asked_'+o.id]).length;
+  const opts=dlgRever?todas:todas.filter(o=>!S.flags['asked_'+o.id]);
   openModal(`<button class="btn x">Encerrar conversa</button><h3>${c.nome}</h3>
    <span class="tag ${c.real?'real':'fic'}">${c.real?'Pessoa real · falas imaginadas':'Personagem fictício'}</span><span class="tip">${c.papel}</span>
    <div class="dlg"><div class="portrait">${portrait(PEOPLE[c.p])}</div>
    <div style="min-width:0"><div class="log" id="log">${dlgLog.map(e=>(e.q?`<p class="me">Você: ${esc(e.q)}</p>`:'')+`<p class="them">${mk(e.a)}</p>`).join('')}</div>
-   <div class="opts">${opts.map(o=>`<button class="opt${S.flags['asked_'+o.id]?' asked':''}" data-o="${o.id}">${esc(o.q)}</button>`).join('')}</div>
+   <div class="opts">${opts.map(o=>`<button class="opt${S.flags['asked_'+o.id]?' asked':''}" data-o="${o.id}">${esc(o.q)}</button>`).join('')}${!opts.length?'<p class="tip">Você já fez todas as perguntas.</p>':''}${feitas?`<button class="btn" id="dlgRever">${dlgRever?'Esconder perguntas já feitas':'Rever perguntas já feitas ('+feitas+')'}</button>`:''}</div>
    <div class="toolrow" style="align-items:center"><button class="btn" id="replay"${S.voz!==false?'':' hidden'}>Ouvir de novo</button><span class="tip">Clique nos trechos sublinhados para anotar pistas.</span></div></div></div>`);
   const lg=$('#log');lg.scrollTop=lg.scrollHeight;
   modal.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=c.op.find(x=>x.id===b.dataset.o);S.flags['asked_'+o.id]=1;if(o.set){if(!S.flags[o.set]){const h=S.scene&&loc().hs.find(x=>x.req===o.set);if(h)revPend=h.nome;}S.flags[o.set]=1;}save();dlgLog.push({q:o.q,a:o.a});drawDialog(cid);falar(o.a,cid);});
+  const rv=$('#dlgRever');if(rv)rv.onclick=()=>{dlgRever=!dlgRever;drawDialog(cid);};
   const rp=$('#replay');if(rp)rp.onclick=()=>falar(dlgLog[dlgLog.length-1].a,cid);
 }
 function openDoc(k){const d=ITEMS[k].doc;openModal(`<button class="btn x">Fechar</button><h3>${ITEMS[k].nome}</h3><div class="paper"><h4>${d.titulo}</h4>${mk(d.corpo)}<div class="src">${d.fonte}</div></div><div class="toolrow docbtns"><button class="btn" id="docOuvir">🔊 Ouvir de novo</button><button class="btn" id="docParar">⏹ Parar a leitura</button></div><p class="tip">Clique nos trechos sublinhados para anotar pistas. Com o verbo Usar, você pode mostrar este item a alguém.</p>`);
