@@ -600,6 +600,10 @@ body.mapa #bSom::before{content:"⚙";font-size:1.15rem}
 @media (min-width:820px) and (max-width:1299px){.tl{flex-wrap:wrap}.tlit{flex:1 1 calc(33.3% - 16px)}.tl::before{display:none}}
 .tlcard .pcount{white-space:normal}
 body.mapa{display:block;margin-top:0}
+/* balão do Cometa acima da barra de baixo e abaixo dos botões do topo, sem cobrir nenhum botão */
+@media (orientation:landscape) and (max-height:560px){
+ body.cena .gatobal{bottom:calc(var(--sb) + var(--hl) + 14px)!important;max-height:calc(100dvh - var(--T) - var(--sb) - var(--hl) - 22px)!important}
+}
 </style>
 
 <div class="wrap">
@@ -2209,6 +2213,7 @@ renderScene=(o=>function(...a){const r=o.apply(this,a);camAjusta();marcaNovos();
 walkTo=(o=>function(x,y,done){if(CAM){x=Math.max(CAM.x0+28,Math.min(CAM.x1-28,x));y=Math.min(y,CAM.y1);}return o.call(this,x,y,done);})(walkTo);
 /* balões de fala presos à área segura */
 narrPos=(o=>function(n,who){
+  if(!CAM&&camOn())camAjusta();
   if(!CAM)return o(n,who);
   const sb=$('#sbox');if(!sb)return;const z=safePx(),B=sb.getBoundingClientRect(),SW=z.R-z.L,SH=z.B-z.T;
   const el=narrAlvo&&app.querySelector(`.hs[data-h="${narrAlvo}"]`);
@@ -2233,6 +2238,9 @@ curPos=(o=>function(){const p=o();const l=loc();let x=p.x,y=Math.min(l.walk[1],M
 const G_NADA=['Nada responde. Melhor conversar com gente de verdade.','Silêncio total. Isso aí não fala.'];
 const G_PESSOA=['A pessoa olha para o objeto e não entende o que você quer.','Hmm, isso não parece interessar a essa pessoa.'];
 const G_USAR=['Isso não adianta nada aqui.','Não funciona. Tente outra combinação.','Nada acontece. Melhor tentar outra coisa.'];
+
+/* a classe "cena" do body às vezes chega depois do primeiro desenho do lugar: quando ela muda, reajusta câmera e balão */
+new MutationObserver(()=>{const on=camOn();if(on===!!CAM)return;camAjusta();const n=$('#narr');if(n&&!n.classList.contains('vazio'))narrPos(n,n.classList.contains('fala'));}).observe(document.body,{attributes:true,attributeFilter:['class']});
 
 /* ---------- OVOS DE PÁSCOA: mesma imagem e mecânica do jogo de história. Cada curiosidade escondida é um ovo em pixel art que brilha e some da cena depois de aberto ---------- */
 const OVO_COR=[['#f4d35e','#e4572e','#fff8e1'],['#7fd1ae','#3a6ea5','#fff8e1'],['#f6a6c1','#8e4585','#fff8e1'],['#9ad1f5','#e4572e','#fff8e1'],['#c9a0ff','#2f7a3a','#fff8e1'],['#ffb86b','#3a6ea5','#fff8e1']];
