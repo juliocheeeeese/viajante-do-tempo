@@ -390,7 +390,12 @@ h1,h2,h3,h4{font-weight:400;letter-spacing:.03em}
 .meter .bar,.meter .bar i{image-rendering:pixelated}
 .meter .bar i{background:repeating-linear-gradient(90deg,var(--good) 0 6px,#6aa266 6px 8px)!important}
 .hoverline{position:static!important;background:#0e1218!important;border-top:2px solid #07090d;text-shadow:none!important;padding:4px 12px!important;min-height:1.5em;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hs:hover,.hs:focus-visible{stroke-width:3.4;stroke-dasharray:6.8 3.4}
+.hs:hover,.hs:focus-visible{fill:url(#hsGlow)!important;stroke:none!important;outline:none;mix-blend-mode:screen}
+.hs.hsp:hover,.hs.hsp:focus-visible{fill:url(#hsGlowP)!important}
+@media (prefers-reduced-motion:no-preference){.hs:hover,.hs:focus-visible{animation:hsBrilho 1.1s steps(5) infinite alternate}.brilha{animation:sprBrilho 1.1s steps(5) infinite alternate}}
+@keyframes hsBrilho{from{opacity:.6}to{opacity:1}}
+.brilha{filter:drop-shadow(0 0 1.5px #fff6c8) drop-shadow(0 0 4px #ffd24a) brightness(1.15)}
+@keyframes sprBrilho{from{filter:drop-shadow(0 0 1px #fff6c8) drop-shadow(0 0 2px #ffd24a) brightness(1.08)}to{filter:drop-shadow(0 0 2px #fff6c8) drop-shadow(0 0 6px #ffd24a) brightness(1.22)}}
 .tt{background:#0b0e13!important}
 .tt::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 45%,#1d2836 0 34px,#16202b 34px 68px,#0f151d 68px 102px,#0b0e13 102px 136px);opacity:.9}
 .tt>*{position:relative}
@@ -561,7 +566,7 @@ body.mapa #bSom::before{content:"⚙";font-size:1.15rem}
     <button class="btn" id="bNote" hidden>Caderno <span class="count" id="nCount">0</span></button><span class="pcount" id="pCount" hidden></span>
   </div>
   <main id="app"></main>
-<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs><filter id="pxs" x="0" y="0" width="800" height="450" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood x="1.167" y="1.167" width="1" height="1" flood-color="#000"/><feComposite x="0" y="0" width="3.3333" height="3.3333"/><feTile x="0" y="0" width="800" height="450" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="1.6667"/></filter><filter id="pxr" x="-200" y="-200" width="400" height="400" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood x="-198.500" y="-198.500" width="1" height="1" flood-color="#000"/><feComposite x="-200" y="-200" width="4.0000" height="4.0000"/><feTile x="-200" y="-200" width="400" height="400" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="2.0000"/></filter><filter id="pxe" x="-198" y="-198" width="396" height="396" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood x="-195.500" y="-195.500" width="1" height="1" flood-color="#000"/><feComposite x="-198" y="-198" width="6.0000" height="6.0000"/><feTile x="-198" y="-198" width="396" height="396" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="3.0000"/></filter><filter id="pxt" x="0" y="0" width="400" height="232" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood x="1.500" y="1.500" width="1" height="1" flood-color="#000"/><feComposite x="0" y="0" width="4.0000" height="4.0000"/><feTile x="0" y="0" width="400" height="232" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="2.0000"/></filter></defs></svg>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs><radialGradient id="hsGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe0" stop-opacity="1"/><stop offset=".4" stop-color="#ffdc66" stop-opacity=".7"/><stop offset=".78" stop-color="#ffb52e" stop-opacity=".28"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient><radialGradient id="hsGlowP" cx=".5" cy=".6" r=".5"><stop offset="0" stop-color="#ffd24a" stop-opacity=".22"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient><filter id="pxs" x="0" y="0" width="800" height="450" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood x="1.167" y="1.167" width="1" height="1" flood-color="#000"/><feComposite x="0" y="0" width="3.3333" height="3.3333"/><feTile x="0" y="0" width="800" height="450" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="1.6667"/></filter><filter id="pxr" x="-200" y="-200" width="400" height="400" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood x="-198.500" y="-198.500" width="1" height="1" flood-color="#000"/><feComposite x="-200" y="-200" width="4.0000" height="4.0000"/><feTile x="-200" y="-200" width="400" height="400" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="2.0000"/></filter><filter id="pxe" x="-198" y="-198" width="396" height="396" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood x="-195.500" y="-195.500" width="1" height="1" flood-color="#000"/><feComposite x="-198" y="-198" width="6.0000" height="6.0000"/><feTile x="-198" y="-198" width="396" height="396" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="3.0000"/></filter><filter id="pxt" x="0" y="0" width="400" height="232" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood x="1.500" y="1.500" width="1" height="1" flood-color="#000"/><feComposite x="0" y="0" width="4.0000" height="4.0000"/><feTile x="0" y="0" width="400" height="232" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="2.0000"/></filter></defs></svg>
 </div>
 <div id="modal" class="modal" hidden></div>
 <div id="sideBg" hidden></div>
@@ -599,7 +604,7 @@ function person(x,y,o){
   if(!o.spr||!SPR[o.spr])return personSVG(x,y,o);
   const s=o.s||1,fl=(o.spr!=='viajante'&&x>0&&x<400)?-1:1;
   let hh=0;for(const c of o.spr)hh=(hh*31+c.charCodeAt(0))%997; // cada personagem respira e se mexe no seu ritmo
-  return `<g transform="translate(${x},${y}) scale(${s*fl} ${s})"><ellipse cx="0" cy="1" rx="30" ry="6" fill="url(#cshadow)"/><g class="chrg g${hh%3}" style="animation-delay:-${(hh%70)/10}s"><g class="chr" style="animation-delay:-${(hh%29)/10}s">${sprImg(o.spr,o.spr==='viajante'&&o.pl?'plimg':'')}</g></g></g>`;
+  return `<g data-spr="${o.spr}" transform="translate(${x},${y}) scale(${s*fl} ${s})"><ellipse cx="0" cy="1" rx="30" ry="6" fill="url(#cshadow)"/><g class="chrg g${hh%3}" style="animation-delay:-${(hh%70)/10}s"><g class="chr" style="animation-delay:-${(hh%29)/10}s">${sprImg(o.spr,o.spr==='viajante'&&o.pl?'plimg':'')}</g></g></g>`;
 }
 function personSVG(x,y,o){
   const s=o.s||1,k=o.skin||'#8d5a3b',c=o.coat||'#333',p=o.pants||'#222';
@@ -1456,7 +1461,9 @@ function renderScene(arrive){
   app.querySelectorAll('.verb').forEach(b=>b.onclick=()=>{S.verb=b.dataset.v;if(S.verb!=='usar')S.sel=null;app.querySelectorAll('.verb').forEach(x=>x.setAttribute('aria-pressed',x===b));renderInv();setHover('');});
   app.querySelectorAll('.hs').forEach(r=>{
     const h=l.hs.find(x=>x.id===r.dataset.h);
-    r.onmouseenter=()=>setHover(h.nome);r.onmouseleave=()=>setHover('');r.onfocus=()=>setHover(h.nome);
+    const pp=h.falar&&CHARS[h.falar]&&PEOPLE[CHARS[h.falar].p],spr=pp&&pp.spr&&app.querySelector(`.stage [data-spr="${pp.spr}"]`);
+    if(spr)r.classList.add('hsp');const br=on=>{if(spr)spr.classList.toggle('brilha',on);};
+    r.onmouseenter=()=>{setHover(h.nome);br(true);};r.onmouseleave=()=>{setHover('');br(false);};r.onfocus=()=>{setHover(h.nome);br(true);};r.onblur=()=>br(false);
     r.onclick=e=>{narrAlvo=h.id;goAct(h,e);};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();narrAlvo=h.id;goAct(h,null);}};
   });
   $('#bTravel').onclick=openTravel;
