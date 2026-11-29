@@ -336,7 +336,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0
 @media (prefers-reduced-motion:no-preference){.gato.fala{animation:ghop .5s ease-out}}
 @keyframes ghop{30%{transform:translateY(-10px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
 .px{image-rendering:pixelated;image-rendering:crisp-edges}
-.cm2{opacity:0}.gato.fala .cm2{animation:cmOn 2.6s steps(1) forwards}.gato.fala .gcorpo{animation:cmOff 2.6s steps(1) forwards}
+.cm2{opacity:0}body.gatofala .cm2{animation:cmFlapA .3s steps(1) infinite}body.gatofala .gcorpo{animation:cmFlapB .3s steps(1) infinite}
+@keyframes cmFlapA{0%{opacity:1}50%{opacity:0}}@keyframes cmFlapB{0%{opacity:0}50%{opacity:1}}
 @keyframes cmOn{0%{opacity:1}100%{opacity:0}}@keyframes cmOff{0%{opacity:0}100%{opacity:1}}
 /* abertura em tela cheia + entrada do Cometa */
 .title.full{position:fixed;inset:0;z-index:40;padding:0;gap:0;overflow:hidden;background:#070b1a;display:block}
@@ -489,6 +490,20 @@ body.mapa #bSom::before{content:"⚙";font-size:1.15rem}
 @keyframes chrFala{50%{transform:translateY(-2px) scale(1.01,.99)}}
 @keyframes chrFalaG{0%,100%{transform:none}30%{transform:rotate(-1.5deg)}65%{transform:rotate(1.5deg)}}
 .docbtns{margin:8px 0 0}
+/* balões de gibi para os textos da cena */
+.stagebox .narr{position:absolute;z-index:6;margin:0;min-height:0;box-sizing:border-box;background:#fffaf0;color:#16120c;border:3px solid #141414!important;box-shadow:4px 4px 0 rgba(0,0,0,.55)!important;padding:6px 10px;font-size:.92rem;line-height:1.3;cursor:pointer}
+.stagebox .narr.rec{background:#ffe9a8}
+.stagebox .narr.vazio,.stagebox .narr.some{display:none}
+.stagebox .narr .who{color:#a3341c}
+.stagebox .narr .pista{text-decoration-color:#2f6ea3}.stagebox .narr .pista.got{background:rgba(47,110,163,.18)}
+.stagebox .narr.rabo::before{content:"";position:absolute;left:var(--tx,50%);top:100%;margin-left:-11px;border:11px solid transparent;border-bottom:0;border-top:14px solid #141414}
+.stagebox .narr.rabo::after{content:"";position:absolute;left:var(--tx,50%);top:100%;margin-left:-7px;margin-top:-1px;border:7px solid transparent;border-bottom:0;border-top:9px solid #fffaf0}
+.stagebox .narr.rabo.rec::after{border-top-color:#ffe9a8}
+.stagebox .narr.rabo.baixo::before{top:auto;bottom:100%;border-top:0;border-bottom:14px solid #141414}
+.stagebox .narr.rabo.baixo::after{top:auto;bottom:100%;margin-top:0;margin-bottom:-1px;border-top:0;border-bottom:9px solid #fffaf0}
+.stagebox .narr.rabo.baixo.rec::after{border-bottom-color:#ffe9a8}
+@media (prefers-reduced-motion:no-preference){.stagebox .narr{animation:narrPop .18s steps(3)}}
+@keyframes narrPop{from{transform:scale(.7);opacity:0}}
 #dlgRever{align-self:flex-start;margin-top:4px;font-size:.9em;opacity:.85}
 /* telas de toque (celular): sem filtros que o navegador recalcula a cada quadro */
 @media (pointer:coarse){.gato{filter:none!important}.stage g[filter]{filter:none}}
@@ -513,8 +528,8 @@ body.mapa #bSom::before{content:"⚙";font-size:1.15rem}
  body.cena .stagebox .gato{position:fixed;top:calc(var(--T) + 2px);right:calc(var(--sr) + (var(--cr) - 52px) / 2);width:52px}
  body.cena .hoverline{position:absolute!important;top:100%;left:0;right:0;height:var(--hl);box-sizing:border-box;font-size:.86rem;line-height:1.2;padding:2px 10px!important;min-height:0;border:0}
 
- body.cena .narr{position:fixed;z-index:20;margin:0;left:var(--L);right:var(--R);bottom:var(--sb);min-height:0;max-height:36vh;max-height:36dvh;overflow:auto;background:rgba(14,18,24,.88);font-size:.86rem;padding:6px 12px;line-height:1.35}
- body.cena .narr:has(> .tip:only-child),body.cena .narr.some{display:none}
+
+ body.cena .stagebox .narr{font-size:.8rem;padding:4px 8px}
  body.cena .controls{position:fixed;z-index:20;margin:0;left:var(--sl);top:var(--T);bottom:var(--sb);width:var(--cl);display:flex;flex-direction:column;gap:6px}
  body.cena .verbs{grid-template-columns:1fr;gap:5px}
  body.cena .verb{padding:4px;font-size:.86rem;background:rgba(14,18,24,.88)}
@@ -1343,11 +1358,14 @@ let vozes=[];function loadVozes(){try{vozes=tts.getVoices().filter(v=>/^pt/i.tes
 if(tts){loadVozes();try{tts.onvoiceschanged=loadVozes;}catch(e){}}
 function pickVoz(g){if(!vozes.length)return null;const re=g==='f'?FEM:MASC;return vozes.find(v=>re.test(v.name))||vozes[0];}
 Object.assign(VOZ,{arruda:{p:.8,r:.95,g:'m'},padre:{p:.95,r:.9,g:'m'},benjamin:{p:.9,r:.95,g:'m'},cadete:{p:1.15,r:1.08,g:'m'},vendedor:{p:1.05,r:1.1,g:'m'},baraovale:{p:.65,r:.88,g:'m'},especulador:{p:1.1,r:1.15,g:'m'},constituinte:{p:.9,r:1,g:'m'},secretario:{p:1,r:1,g:'m'},coronel:{p:.7,r:.92,g:'m'},eleitor:{p:.8,r:.9,g:'m'}});
+let falante='',gatoMudoT=0;
 function falar(texto,quem){
-  if(S.voz===false)return;
+  if(S.voz===false){ // sem voz: a boca mexe pelo tempo de leitura do balão
+    if(quem==='gato'){clearTimeout(gatoMudoT);document.body.classList.add('gatofala');gatoMudoT=setTimeout(()=>document.body.classList.remove('gatofala'),Math.min(7000,1200+texto.length*45));}
+    return;}
   const t=texto.replace(/\{\{\w+\|([^}]+)\}\}/g,'$1').replace(/<[^>]+>/g,' ').replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
   if(!t)return;
-  calar();const h=fnv((quem||'narrador')+'|'+t);quem=VOZ[quem]?quem:'narrador';
+  calar();falante=quem||'narrador';const h=fnv((quem||'narrador')+'|'+t);quem=VOZ[quem]?quem:'narrador';
   if(AUD.has(h)){const a=new Audio('audio/'+h+'.mp3?v='+AUDV);a.volume=somV('voz');aud=a;a.onplaying=()=>duck(true);a.onended=a.onpause=a.onerror=()=>{if(aud===a||!aud)duck(false);};a.play().catch(()=>{if(aud===a)falarTTS(t,quem);});return;}
   falarTTS(t,quem);
 }
@@ -1423,8 +1441,7 @@ function renderScene(arrive){
    <rect id="floor" x="0" y="${l.walk[0]-25}" width="800" height="${450-l.walk[0]+25}" fill="transparent" style="cursor:crosshair"/>
    ${hs.map(h=>`<rect class="hs" data-h="${h.id}" x="${h.r[0]}" y="${h.r[1]}" width="${h.r[2]}" height="${h.r[3]}" rx="6" tabindex="0" role="button" aria-label="${esc(h.nome)}"/>`).join('')}
    <g class="mkrings" pointer-events="none">${hs.map(markerRing).join('')}</g><g filter="url(#pxs)">${hs.map(marker).join('')}</g>
-  </svg><div class="hoverline" id="hover"></div>${gatoBtn()}</div>
-  <div class="narr" id="narr"></div>
+  </svg><div class="hoverline" id="hover"></div>${gatoBtn()}<div class="narr vazio" id="narr" role="status"></div></div>
   <div class="controls">
    <div class="verbs">${['olhar','falar','pegar','usar'].map(v=>`<button class="verb" data-v="${v}" aria-pressed="${S.verb===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div>
    <div class="inv" id="inv"></div>
@@ -1435,12 +1452,12 @@ function renderScene(arrive){
    <button class="btn primary" id="bConc">Montar conclusão</button>
   </div>`;
   renderInv();gatoHide();$('#bGato').onclick=gatoClique;if(arrive)gatoChegada();gatoIdle();
-  narr(arrive?l.chegada:'');
+  narrAlvo=null;narr(arrive?l.chegada:'');
   app.querySelectorAll('.verb').forEach(b=>b.onclick=()=>{S.verb=b.dataset.v;if(S.verb!=='usar')S.sel=null;app.querySelectorAll('.verb').forEach(x=>x.setAttribute('aria-pressed',x===b));renderInv();setHover('');});
   app.querySelectorAll('.hs').forEach(r=>{
     const h=l.hs.find(x=>x.id===r.dataset.h);
     r.onmouseenter=()=>setHover(h.nome);r.onmouseleave=()=>setHover('');r.onfocus=()=>setHover(h.nome);
-    r.onclick=e=>goAct(h,e);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goAct(h,null);}};
+    r.onclick=e=>{narrAlvo=h.id;goAct(h,e);};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();narrAlvo=h.id;goAct(h,null);}};
   });
   $('#bTravel').onclick=openTravel;
   const fl=$('#floor');fl.onclick=e=>{const p=svgPt(e);walkTo(p.x,p.y);};fl.onmouseenter=()=>{const el=$('#hover');if(el)el.textContent='Andar até aqui';};fl.onmouseleave=()=>setHover('');
@@ -1458,8 +1475,25 @@ function setHover(n){
   if(n)t+=' '+n;else if(!(S.verb==='usar'&&S.sel))t=v+'...';
   const el=$('#hover');if(el)el.textContent=t;
 }
-let narrT=0;
-function narr(t,who,mute){const n=$('#narr');if(!n)return;n.classList.remove('some');clearTimeout(narrT);if(t)narrT=setTimeout(()=>{if(!n.querySelector('.pista:not(.got)'))n.classList.add('some');},Math.max(6000,2500+t.length*75));n.onclick=e=>{if(!e.target.closest('.pista'))n.classList.add('some');};if(t&&!mute)falar(t,'narrador');n.innerHTML=t?(who?`<span class="who">${esc(who)}:</span>`:'')+mk(t):'<span class="tip">Escolha um verbo e clique em algo no cenário.</span>';}
+let narrT=0,narrAlvo=null;
+/* textos da cena em balões de gibi: fala com rabicho apontando para quem falou ou para o que foi olhado; narração sem alvo vira legenda no canto */
+function narrPos(n,who){
+  const st=$('.stage'),sb=$('#sbox');if(!st||!sb)return;const S0=st.getBoundingClientRect(),B=sb.getBoundingClientRect();
+  const el=narrAlvo&&app.querySelector(`.hs[data-h="${narrAlvo}"]`);
+  const W=Math.round(Math.min(380,Math.max(210,S0.width*.5),S0.width-12));n.style.width=W+'px';n.style.left='0px';n.style.top='0px';
+  n.className='narr '+(who?'fala':'rec');const H=n.offsetHeight,ox=S0.left-B.left,oy=S0.top-B.top;let x=8,y=8;
+  if(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2-S0.left;x=Math.max(6,Math.min(S0.width-W-6,cx-W/2));
+    y=r.top-S0.top-H-14;n.classList.add('rabo');
+    if(y<6){y=r.bottom-S0.top+14;n.classList.add('baixo');if(y+H>S0.height-6){y=Math.max(6,r.top-S0.top+10);n.classList.remove('rabo','baixo');}}
+    n.style.setProperty('--tx',Math.max(18,Math.min(W-18,cx-x))+'px');}
+  n.style.left=Math.round(x+ox)+'px';n.style.top=Math.round(Math.max(6,Math.min(y,S0.height-H-6))+oy)+'px';
+}
+function narr(t,who,mute){const n=$('#narr');if(!n)return;clearTimeout(narrT);
+  if(t&&!mute)falar(t,'narrador');
+  if(!t){n.className='narr vazio';n.innerHTML='';return;}
+  n.innerHTML=(who?`<span class="who">${esc(who)}:</span>`:'')+mk(t);narrPos(n,who);
+  narrT=setTimeout(()=>{if(!n.querySelector('.pista:not(.got)'))n.classList.add('some');},Math.max(6000,2500+t.length*75));
+  n.onclick=e=>{if(!e.target.closest('.pista')&&!n.querySelector('.pista:not(.got)'))n.classList.add('some');};}
 function renderInv(){
   const items=Object.keys(S.inv).filter(k=>S.inv[k]===S.scene);
   $('#inv').innerHTML=items.length?items.map(k=>`<button class="item" data-i="${k}" aria-pressed="${S.sel===k}">${ICON[ITEMS[k].icon]}<span>${ITEMS[k].nome}</span></button>`).join(''):'<span class="empty">Inventário vazio. Use Pegar em objetos do cenário.</span>';
@@ -1702,7 +1736,7 @@ const REC={tema:{src:'music/tema.mp3'},jogo:{src:'music/ambiente.mp3'}};
 function recEl(k){const r=REC[k];if(!r.el){const a=new Audio(r.src);a.loop=true;a.preload='auto';a.volume=0;a.addEventListener('error',()=>{r.err=true;});r.el=a;rota(a);volEl(a,0);}else if(r.el._g&&MUS.ctx&&MUS.ctx.state!=='running'){try{MUS.ctx.resume();}catch(e){}}return r.el;}
 function recFade(k,to,ms,end){const r=REC[k],a=recEl(k);clearInterval(r.fade);const from=r.base??a.volume,t0=performance.now();r.fade=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/ms);r.base=Math.max(0,Math.min(1,from+(to-from)*q));volEl(a,r.base*DUCK.k*musLvl(k));if(q>=1){clearInterval(r.fade);end&&end();}},40);}
 /* enquanto alguém fala, a música cai pela metade e volta quando a fala termina */
-function duck(on){document.body.classList.toggle('falando',!!on);const to=on?somV('duck'):1;if(DUCK.to===to)return;DUCK.to=to;clearInterval(DUCK.t);const from=DUCK.k,t0=performance.now(),ms=on?250:700;
+function duck(on){document.body.classList.toggle('falando',!!on);document.body.classList.toggle('gatofala',!!on&&falante==='gato');const to=on?somV('duck'):1;if(DUCK.to===to)return;DUCK.to=to;clearInterval(DUCK.t);const from=DUCK.k,t0=performance.now(),ms=on?250:700;
   DUCK.t=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/ms);DUCK.k=from+(to-from)*q;
     aplicaSom();if(q>=1)clearInterval(DUCK.t);},40);}
 function recStop(k){const r=REC[k];if(!r.on)return;r.on=false;recFade(k,0,500,()=>{if(!r.on)r.el.pause();});}
