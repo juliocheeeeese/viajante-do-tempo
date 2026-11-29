@@ -1398,7 +1398,7 @@ function falarTTS(t,quem){
   if(!tts)return;
   try{tts.cancel();const cfg=VOZ[quem]||VOZ.narrador;const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=pickVoz(cfg.g);if(v)u.voice=v;u.pitch=cfg.p;u.rate=cfg.r;u.volume=somV('voz');u.onstart=()=>duck(true);u.onend=u.onerror=()=>duck(false);tts.speak(u);}catch(e){}
 }
-const AUDV=4;
+const AUDV=5;
 const livre=()=>!(aud&&!aud.paused&&!aud.ended)&&!(tts&&tts.speaking);
 /* espera ninguém estar falando (e nenhuma janela aberta) para o Cometa falar sem cortar ninguém */
 function quandoLivre(fn,max){const t0=Date.now();const tick=()=>{if(livre()&&modal.hidden&&!document.querySelector('.tt')&&!(document.getElementById('tut')&&!document.getElementById('tut').hidden))fn();else if(Date.now()-t0<(max||30000))setTimeout(tick,600);};setTimeout(tick,400);}
