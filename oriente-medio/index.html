@@ -613,6 +613,10 @@ body.mapa{display:block;margin-top:0}
  body.cena .stagebox .gato{top:auto;bottom:2px;right:4px;width:44px}
  body.cena .stagebox .hoverline{padding-right:56px!important;min-height:48px;display:flex;align-items:center}
 }
+/* imagem do documento */
+.paper .docimg{display:block;width:auto;max-width:100%;margin-left:auto!important;margin-right:auto!important;max-height:46vh;object-fit:contain;image-rendering:pixelated;margin:0 0 12px;border:3px solid #2a1c10;background:#efe3c8;cursor:zoom-in}
+.paper .docimg.grande{max-height:none;width:100%;cursor:zoom-out}
+@media (orientation:landscape) and (max-height:560px){.paper .docimg{max-height:72vh}}
 </style>
 
 <div class="wrap">
@@ -2324,6 +2328,11 @@ app.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('.st
   const r=app.querySelector(`.stage .hs[data-h="${m.dataset.m}"]`);if(r&&r.onclick){e.stopPropagation();r.onclick(e);}},true);
 
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='girarOk')setTimeout(()=>{if($('.stage'))camAjusta();},50);});
+/* cada documento do inventário abre com a sua imagem (mapa, foto, ilustração); tocar na imagem amplia */
+openDoc=(o=>function(k,...a){const r=o.call(this,k,...a);const p=document.querySelector('.modal .paper');
+  if(p&&!p.querySelector('.docimg')){const im=document.createElement('img');im.className='docimg';im.src='arte/docs/'+k+'.png';im.alt=ITEMS[k].nome;
+    im.onclick=()=>im.classList.toggle('grande');im.onerror=()=>im.remove();p.insertBefore(im,p.firstChild);}
+  return r;})(openDoc);
 
 /* ---------- OVOS DE PÁSCOA: mesma imagem e mecânica do jogo de história. Cada curiosidade escondida é um ovo em pixel art que brilha e some da cena depois de aberto ---------- */
 const OVO_COR=[['#f4d35e','#e4572e','#fff8e1'],['#7fd1ae','#3a6ea5','#fff8e1'],['#f6a6c1','#8e4585','#fff8e1'],['#9ad1f5','#e4572e','#fff8e1'],['#c9a0ff','#2f7a3a','#fff8e1'],['#ffb86b','#3a6ea5','#fff8e1']];
