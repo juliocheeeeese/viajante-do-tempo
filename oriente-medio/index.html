@@ -592,7 +592,7 @@ body.mapa #bSom::before{content:"⚙";font-size:1.15rem}
 .inv .item{position:relative}
 /* celular deitado: o cenário ocupa a tela inteira; os botões flutuam por cima */
 @media (orientation:landscape) and (max-height:560px){
- body.cena .stagebox{top:0!important;left:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;box-shadow:none!important}
+ body.cena .stagebox{top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;box-shadow:none!important}
  body.cena .hoverline{position:fixed!important;top:auto!important;left:var(--L)!important;right:var(--R)!important;bottom:var(--sb)!important;width:auto!important;background:rgba(14,18,24,.82)!important;color:#f3ead6;z-index:8}
  body.cena .inv{background:rgba(14,18,24,.6)}
 }
@@ -603,6 +603,15 @@ body.mapa{display:block;margin-top:0}
 /* balão do Cometa acima da barra de baixo e abaixo dos botões do topo, sem cobrir nenhum botão */
 @media (orientation:landscape) and (max-height:560px){
  body.cena .gatobal{bottom:calc(var(--sb) + var(--hl) + 14px)!important;max-height:calc(100dvh - var(--T) - var(--sb) - var(--hl) - 22px)!important}
+}
+/* marcadores (lupa, balão, mão) também são botões */
+.marc .mk{pointer-events:auto;cursor:pointer}
+.mk .hit{fill:transparent;stroke:none}
+/* celular em pé: o Cometa sai de cima do cenário e fica na barra de baixo, à direita, sem tapar ninguém */
+@media (orientation:portrait) and (max-width:820px){
+ body.cena .stagebox{position:relative}
+ body.cena .stagebox .gato{top:auto;bottom:2px;right:4px;width:44px}
+ body.cena .stagebox .hoverline{padding-right:56px!important;min-height:48px;display:flex;align-items:center}
 }
 </style>
 
@@ -1364,7 +1373,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 function mk(t){return t.replace(/\{\{(\w+)\|([^}]+)\}\}/g,(_,id,txt)=>`<span class="pista${S.pistas[id]?' got':''}" data-p="${id}" role="button" tabindex="0" title="Clique para anotar no caderno">${txt}</span>`);}
 /* ---------- VOZES: áudios gravados (ElevenLabs) em audio/<hash>.mp3; se faltar algum, cai na síntese do navegador ---------- */
-const ABT={"g0": 23.44};const PKI={"11345k":[0,0.5,6.5],"145utp0":[0,7.0,13.56],"15wfwad":[0,14.06,17.74],"17w61oh":[0,18.24,26.0],"1b43qgq":[0,26.5,33.78],"1eipdod":[0,34.28,38.36],"1k0lr5m":[0,38.86,44.3],"1md23gn":[0,44.8,49.6],"1p8l0gw":[0,50.1,53.78],"1rtlijb":[0,54.28,58.76],"1vbxo2r":[0,59.26,65.98],"1yio4v7":[0,66.48,73.52],"4dqjt4":[0,74.02,80.74],"80p1tp":[0,81.24,87.72],"b0f1gc":[0,88.22,94.54],"dlj9lm":[0,95.04,103.84],"gjwc94":[0,104.34,111.46],"iwdx44":[0,111.96,117.64],"li8nje":[0,118.14,122.46],"nroqz3":[0,122.96,132.96],"ramtq7":[0,133.46,140.74],"szzuif":[0,141.24,146.6],"tz9k1g":[0,147.1,153.1],"vzmy6i":[0,153.6,156.72],"ydqi2y":[0,157.22,162.18],"11b9cuw":[1,0.5,7.38],"14hl2m3":[1,7.88,11.8],"162dd8v":[1,12.3,17.5],"18ij4sg":[1,18.0,25.84],"1bmi5r9":[1,26.34,31.46],"1glrvmc":[1,31.96,38.2],"1k4b0rm":[1,38.7,44.38],"1mfray5":[1,44.88,48.721],"1pt5cpu":[1,49.221,53.621],"1s89r8s":[1,54.121,57.561],"1vkzltz":[1,58.061,61.341],"1yv1a51":[1,61.841,66.881],"5god4f":[1,67.381,71.141],"8a1hho":[1,71.641,77.961],"b2oaon":[1,78.461,82.461],"dx3i5s":[1,82.961,90.801],"gmcp0k":[1,91.301,95.461],"j87gb2":[1,95.961,101.481],"lpqq0j":[1,101.981,109.401],"pr39g9":[1,109.901,116.301],"rlioq0":[1,116.801,122.001],"t4myu9":[1,122.501,126.101],"u2prpn":[1,126.601,133.721],"w4baoq":[1,134.221,140.941],"ynxjw9":[1,141.441,147.121],"11n0ue3":[2,0.5,7.54],"14yau7j":[2,8.04,12.76],"16ao4nn":[2,13.26,18.799],"19hqg69":[2,19.299,25.459],"1c4952p":[2,25.959,29.399],"1h9uisy":[2,29.899,35.339],"1kxs7jk":[2,35.839,40.239],"1mq8slc":[2,40.739,48.979],"1pxcnjh":[2,49.479,56.199],"1t6ua90":[2,56.699,60.699],"1w4hhp5":[2,61.199,65.279],"2cz693":[2,65.779,72.099],"65fbyj":[2,72.599,77.559],"8hcnta":[2,78.059,84.779],"bejlas":[2,85.279,90.399],"e1a560":[2,90.899,98.259],"h45azy":[2,98.759,106.999],"j94iyd":[2,107.499,111.099],"lv31cv":[2,111.599,115.119],"qbjpzi":[2,115.619,121.459],"ry70do":[2,121.959,129.639],"t4t10h":[2,130.139,136.459],"u8vw7c":[2,136.959,143.439],"w8c9ml":[2,143.939,151.619],"yrgwex":[2,152.119,156.919],"12itntt":[3,0.5,5.54],"15fno7n":[3,6.04,11.0],"16dsh7t":[3,11.5,17.58],"19yyhg2":[3,18.08,24.32],"1cylhhh":[3,24.82,31.3],"1hms7tk":[3,31.8,36.84],"1kzho37":[3,37.34,43.82],"1nbuu1w":[3,44.32,51.609],"1qz1l8p":[3,52.109,56.909],"1t8d6ur":[3,57.409,64.769],"1wx15em":[3,65.269,72.309],"2vbyzq":[3,72.809,77.129],"6smrgp":[3,77.629,83.069],"9o0uny":[3,83.569,91.009],"cgyb3p":[3,91.509,97.669],"fe0akr":[3,98.169,105.209],"h5k2fl":[3,105.709,112.269],"k0kk7h":[3,112.769,118.849],"m3eby2":[3,119.349,125.509],"qeu66l":[3,126.009,129.609],"smvrai":[3,130.109,133.949],"tf0hew":[3,134.449,141.169],"uvynhz":[3,141.669,147.989],"x150gj":[3,148.489,155.529],"z5oyj":[3,156.029,162.269],"13myonk":[4,0.5,4.74],"15n0lqq":[4,5.24,11.96],"16rekq3":[4,12.46,18.62],"1a0b5b0":[4,19.12,23.36],"1d6hq7z":[4,23.86,30.1],"1iusu6z":[4,30.6,37.64],"1kzyna0":[4,38.14,43.02],"1nia8ls":[4,43.52,50.24],"1ri5r5v":[4,50.74,59.06],"1ty4ted":[4,59.56,65.64],"1xnuyxd":[4,66.14,72.86],"3pet43":[4,73.36,77.12],"7gguh7":[4,77.62,81.62],"apb33d":[4,82.12,87.0],"cmzuix":[4,87.5,93.9],"fhr3nu":[4,94.4,100.88],"hw5523":[4,101.38,105.54],"k3f1f5":[4,106.04,112.2],"m8ez2t":[4,112.7,117.02],"qtb5xe":[4,117.52,123.12],"so1g7k":[4,123.62,128.9],"tiv1c6":[4,129.4,134.92],"vd0ref":[4,135.42,140.22],"x2vk08":[4,140.72,148.72],"143qld6":[5,0.5,5.7],"15psbgh":[5,6.2,12.68],"17s5hot":[5,13.18,17.021],"1acqwcc":[5,17.521,24.721],"1eh4u0w":[5,25.221,29.221],"1jczdks":[5,29.721,35.321],"1m94svi":[5,35.821,45.341],"1olnq6x":[5,45.841,53.281],"1rkwg45":[5,53.781,59.221],"1v8dphu":[5,59.721,64.041],"1yh6fk6":[5,64.541,71.261],"3w9eec":[5,71.761,79.681],"7h7eqz":[5,80.181,89.461],"awlz0f":[5,89.961,96.121],"ders3i":[5,96.621,106.701],"fxkmqj":[5,107.201,111.201],"ipaylj":[5,111.701,116.341],"l7wxgk":[5,116.841,127.561],"mcd1g8":[5,128.061,132.301],"r493gy":[5,132.801,139.361],"sso8wj":[5,139.861,145.941],"tmp5dp":[5,146.441,154.441],"vp1v4n":[5,154.941,165.901],"xvd32":[5,166.401,170.401]};const AUD=new Set(["rn0c9k", "1hdxgax", "1c9orn6", "1yio4v7", "1u5flp6", "1yod4de", "gj2skj", "11si71a", "cz7hwm", "ezn606", "10tetmv", "194t727", "kfcv9x", "1g847dz", "p96692", "k9w289", "1q8gtms", "1lmg0ev", "9exbyt", "1bcgyx6", "29gyi", "17wsode", "1dgd1jl", "y1ifen", "1xonp5", "1nlglz8", "bjjmj6", "p6wirl", "n2mfo0", "1tyv3bg", "1vznvqg", "npn248", "13885zo", "127mqv0", "1wlajnp", "ivas07", "36vwee", "fsosba", "p28s48", "1ou55qp", "xibjgy", "125ih8r", "izfg19", "1yshpnm", "l95gkp", "t0k2g6", "7wbzcw", "1hra8cq", "1vnm66t", "2wd298", "ntly7n", "1eailp6", "1sp2wkb", "7bz4n5", "ttf407", "s56cjk", "4a51ln", "1jusb78", "cg607j", "1r64j5h", "bc0suu", "17o0s16", "1xoqyn2", "1wutm5z", "pydt4g", "11c0lbb", "gyvd46", "12g4br6", "tl0q31", "140bttl", "7eo9cc", "g5sxi3", "juzrhi", "11vikav", "1685qij", "qdhmf6", "1klnwvt", "2ru2ry", "l2cdy0", "1furfjw", "1xxj48q", "1t7z1kw", "1klhe9p", "1bf0ysv", "1fsfkrn", "15znhr4", "4ecvsh", "whlg8k", "1x560ic", "12k6imx", "6newzp", "ptwsuc", "1lorh2h", "pj8tuo", "pbrpva", "n0ezom", "1et5uc0", "1hw1kg3", "1247q2r", "1igvyrd", "2qvftr", "hitmpi", "49r45b", "17p5zb1", "1hh7ymq", "69tpp", "1omxjsx", "4f113b", "10kc7f2", "tdm6yw", "m3xwfu", "1dyt51x", "3p305u", "1mp7bb3", "1hgeqym", "1n5vhjb", "1qm4xya", "1c8ibpq", "en4z42", "pr6dk9", "1z0o9a7", "1jvn0s7", "1jssac3", "1j5x94b", "1qdu8je", "14k4lgl", "1dhmu4b", "1pvpxh6", "1p1i9xd", "14qb5rh", "vtkc9b", "1en1hmu", "621eua", "17v4gz5", "137gljf", "1bwblpr", "pakxv8", "1e71vvt", "dv3jbt", "1aayj8l", "5qnsiw", "1mhlgdz", "1jij7d6", "1wbapgw", "70nu96", "g03uj4", "z2lsk0", "16taia0", "169g4vx", "12n8fue", "1qtl5pa", "14dnvfa", "wn85js", "11k97bp", "1yp5dys", "xr7id3", "16ah605", "4j9t2p", "ox09i2", "vfyw4", "16sllf3", "hivs3x", "g0jgtl", "u2p89v", "13bscxa", "z96x1m", "1peiqb2", "zbr8mj", "10r84kz", "1s7gtbq", "dt4nt7", "1yhz4gz", "zahy27", "1vdjfbk", "1m46y9r", "1lgbm53", "1chr8os", "1ie0ds8", "1xajm72", "2bg8u2", "it3gx4", "1warzto", "mink05", "5otsgv", "11ycak8", "sp4g26", "6sugqn", "1dihnby", "dv1h7v", "12wg6e3", "5qmoww", "t188zo", "arth0z", "hn7ywh", "1axjosd", "1v4nzb2", "e4tgin", "1izo9cw", "s9yy4w", "xekcga", "1fimfwf", "3tj7f4", "15jbg9r", "14fpg9z", "d2v1sx", "1pfkpn4", "f6zglm", "4tdq5i", "1vos7pl", "b0ynyl", "1bakred", "tgo17s", "8q2w6g", "v4p7rn", "bql8o1", "8gywfc", "721poe", "ckp24e", "6gq3le", "17uxer9", "1wn1ht7", "15rrrts", "1jwytcn", "111np2g", "1iiim3m", "12dcehs", "1kyk1d3", "134ufz1", "14nwkpc", "61orbu", "edmazv", "f84ucf", "1xovhqg", "1dgwieh", "dixy3m", "lvlf3j", "11dh1le", "w8jy1j", "1t9dedr", "195vy9b", "91fi0j", "kzd6c0", "1gyiuxf", "zdxau6", "hhr0k2", "iq3ziz", "12i0hi2", "1uxa9ms", "sfo9xz", "fy1a3", "1vx3lfl", "qp24vv", "1qwii5f", "10ielt8", "16b7ukc", "e2e823", "tbiuke", "1pm6ceg", "1qk5lwr", "1r2w6jm", "7gvn7k", "1dgejt2", "2bbwb7", "tfaehj", "1fu5kqb", "1pi1vrk", "mafaqc", "1cllofb", "eiscmu", "zjhlat", "ko5gz8", "lzzhg3", "bltbgk", "l5k1vv", "8f5al2", "6ltnrt", "10uhsjn", "14k26f9", "10vnzcr", "1wdk18b", "1ia267s", "11zjrq2", "zlnmyo", "id4l2o", "938mrr", "1ou980h", "tducts", "1noeasz", "16pn7yv", "gccfr0", "1s1vwg9", "zp4vph", "5sou7c", "1pmnm6m", "pk8yxi", "4bw69u", "1duyh5a", "1ki034s", "mpi2qo", "1we0puc", "3t19i3", "w8nnqu", "1dpge3w", "1b35suy", "xzjjto", "1xmqn11", "1u2vgmv", "1trdhd8", "58lkmv", "ilo1e9", "zzseq6", "1f850br", "ogcw9o", "754ldk", "8z3lnl", "1vcgmp", "m1x26v", "r2qe1h", "iwoyso", "on82lh", "108mokv", "13k0ylt", "1tgtaok", "2jl7pv", "n5ovc3", "lx68x2", "12l44qa", "chcfhx", "1fgiu4i", "8r0h2g", "i0a1zv", "1a29qoo", "1912que", "bjjfev", "i1adl5", "4f16ha", "13t9uey", "1dfe9bo", "1culf09", "nroqz3", "l7wxgk", "dlj9lm", "18ij4sg", "3w9eec", "16dsh7t", "1cylhhh", "w8c9ml", "1d6hq7z", "vp1v4n", "szzuif", "1v8dphu", "ders3i", "lpqq0j", "1glrvmc", "dx3i5s", "h45azy", "uvynhz", "9o0uny", "z5oyj", "1pxcnjh", "w4baoq", "8hcnta", "tz9k1g", "1wx15em", "cmzuix", "tiv1c6", "1m94svi", "6smrgp", "u2prpn", "11n0ue3", "7gguh7", "vd0ref", "tf0hew", "awlz0f", "rlioq0", "1b43qgq", "145utp0", "1ri5r5v", "17w61oh", "1bmi5r9", "r493gy", "ry70do", "qbjpzi", "143qld6", "1rkwg45", "11b9cuw", "j87gb2", "fhr3nu", "1kzyna0", "ramtq7", "pr39g9", "15psbgh", "sso8wj", "qtb5xe", "65fbyj", "1k0lr5m", "ynxjw9", "1olnq6x", "1rtlijb", "13myonk", "19yyhg2", "1t6ua90", "14hl2m3", "1ty4ted", "ipaylj", "162dd8v", "fxkmqj", "lv31cv", "1vkzltz", "1iusu6z", "iwdx44", "1yv1a51", "1c4952p", "t4myu9", "12itntt", "1h9uisy", "xvd32", "15n0lqq", "2cz693", "1eh4u0w", "so1g7k", "14yau7j", "1hms7tk", "1kxs7jk", "1qz1l8p", "tmp5dp", "1nbuu1w", "yrgwex", "1a0b5b0", "mcd1g8", "2vbyzq", "hw5523", "li8nje", "1mfray5", "j94iyd", "k0kk7h", "bejlas", "3pet43", "apb33d", "11345k", "smvrai", "1k4b0rm", "1yh6fk6", "16ao4nn", "17s5hot", "vzmy6i", "fe0akr", "1eipdod", "b0f1gc", "x150gj", "7h7eqz", "1nia8ls", "1jczdks", "x2vk08", "gmcp0k", "80p1tp", "1p8l0gw", "m8ez2t", "ydqi2y", "15wfwad", "5god4f", "1mq8slc", "1pt5cpu", "t4t10h", "1vbxo2r", "1w4hhp5", "1s89r8s", "qeu66l", "b2oaon", "15fno7n", "1acqwcc", "1t8d6ur", "1md23gn", "cgyb3p", "u8vw7c", "gjwc94", "19hqg69", "16rekq3", "8a1hho", "m3eby2", "1kzho37", "1xnuyxd", "4dqjt4", "e1a560", "k3f1f5", "h5k2fl"]);
+const ABT={"g0": 23.44};const PKI={"10joxom":[0,0.5,8.58],"13myonk":[0,9.08,13.32],"15hey7f":[0,13.82,25.18],"16dsh7t":[0,25.68,31.76],"19hqg69":[0,32.26,38.42],"1bmi5r9":[0,38.92,44.04],"1femooy":[0,44.54,54.54],"1jczdks":[0,55.04,60.64],"1m74rbh":[0,61.14,69.38],"1nbuu1w":[0,69.88,77.169],"1pt5cpu":[0,77.669,82.069],"1s89r8s":[0,82.569,86.009],"1v69ey3":[0,86.509,95.229],"1xnuyxd":[0,95.729,102.449],"3pet43":[0,102.949,106.709],"65fbyj":[0,107.209,112.169],"80p1tp":[0,112.669,119.149],"9o0uny":[0,119.649,127.089],"bejlas":[0,127.589,132.709],"dlj9lm":[0,133.209,142.009],"fxkmqj":[0,142.509,146.509],"ipaylj":[0,147.009,151.649],"kaay78":[0,152.149,162.949],"m3eby2":[0,163.449,169.609],"p3oi15":[0,170.109,179.309],"qv3ne6":[0,179.809,188.769],"smvrai":[0,189.269,193.109],"tf0hew":[0,193.609,200.329],"uvynhz":[0,200.829,207.149],"w8c9ml":[0,207.649,215.329],"yrgwex":[0,215.829,220.629],"11345k":[1,0.5,6.5],"143qld6":[1,7.0,12.2],"15n0lqq":[1,12.7,19.42],"16f9vnj":[1,19.92,28.72],"19yyhg2":[1,29.22,35.46],"1c4952p":[1,35.96,39.4],"1glrvmc":[1,39.9,46.14],"1k0lr5m":[1,46.64,52.08],"1m94svi":[1,52.58,62.1],"1ngz0l1":[1,62.6,70.84],"1pxcnjh":[1,71.34,78.06],"1t6ua90":[1,78.56,82.56],"1v8dphu":[1,83.06,87.38],"1yh6fk6":[1,87.88,94.6],"3w9eec":[1,95.1,103.02],"6cdwzu":[1,103.52,115.12],"8104uc":[1,115.62,124.42],"acpfo0":[1,124.92,135.48],"bhgewx":[1,135.98,144.38],"dx3i5s":[1,144.88,152.72],"gjwc94":[1,153.22,160.34],"iwdx44":[1,160.84,166.52],"l7wxgk":[1,167.02,177.74],"m8ez2t":[1,178.24,182.56],"pljwv8":[1,183.06,193.3],"r493gy":[1,193.8,200.36],"so1g7k":[1,200.86,206.14],"tiv1c6":[1,206.64,212.16],"vc8syl":[1,212.66,224.26],"x150gj":[1,224.76,231.8],"z5oyj":[1,232.3,238.54],"11b9cuw":[2,0.5,7.38],"145utp0":[2,7.88,14.44],"15psbgh":[2,14.94,21.42],"16rekq3":[2,21.92,28.08],"1a0b5b0":[2,28.58,32.82],"1cylhhh":[2,33.32,39.8],"1gsi5ap":[2,40.3,49.58],"1k4b0rm":[2,50.08,55.76],"1md23gn":[2,56.26,61.06],"1nia8ls":[2,61.56,68.28],"1qz1l8p":[2,68.78,73.58],"1t8d6ur":[2,74.08,81.44],"1vbxo2r":[2,81.94,88.66],"1yio4v7":[2,89.16,96.2],"42v69v":[2,96.7,103.98],"6smrgp":[2,104.48,109.92],"89ph2e":[2,110.42,120.1],"apb33d":[2,120.6,125.48],"c2azw9":[2,125.98,138.3],"e1a560":[2,138.8,146.16],"gmcp0k":[2,146.66,150.82],"j87gb2":[2,151.32,156.84],"li8nje":[2,157.34,161.66],"macljq":[2,162.16,170.64],"pr39g9":[2,171.14,177.54],"ramtq7":[2,178.04,185.32],"sso8wj":[2,185.82,191.9],"tmp5dp":[2,192.4,200.4],"vd0ref":[2,200.9,205.7],"x2vk08":[2,206.2,214.2],"zdie43":[2,214.7,224.22],"11n0ue3":[3,0.5,7.54],"14hl2m3":[3,8.04,11.96],"15wfwad":[3,12.46,16.14],"17s5hot":[3,16.64,20.481],"1a6w765":[3,20.981,30.101],"1d6hq7z":[3,30.601,36.841],"1h9uisy":[3,37.341,42.781],"1kxs7jk":[3,43.281,47.681],"1mfray5":[3,48.181,52.022],"1ohqj6":[3,52.522,62.522],"1ri5r5v":[3,63.022,71.342],"1ty4ted":[3,71.842,77.922],"1vkzltz":[3,78.422,81.702],"1yv1a51":[3,82.202,87.242],"4dqjt4":[3,87.742,94.462],"7gguh7":[3,94.962,98.962],"8a1hho":[3,99.462,105.782],"awlz0f":[3,106.282,112.442],"cgyb3p":[3,112.942,119.102],"fe0akr":[3,119.602,126.642],"h45azy":[3,127.142,135.382],"j94iyd":[3,135.882,139.482],"logns":[3,139.982,150.862],"mcd1g8":[3,151.362,155.602],"qbjpzi":[3,156.102,161.942],"rlioq0":[3,162.442,167.642],"szzuif":[3,168.142,173.502],"tz9k1g":[3,174.002,180.002],"vp1v4n":[3,180.502,191.462],"xvd32":[3,191.962,195.962],"zj1vf1":[3,196.462,206.702],"1256wfa":[4,0.5,14.18],"14yau7j":[4,14.68,19.4],"162dd8v":[4,19.9,25.1],"17w61oh":[4,25.6,33.36],"1acqwcc":[4,33.86,41.06],"1eh4u0w":[4,41.56,45.56],"1hms7tk":[4,46.06,51.1],"1kzho37":[4,51.6,58.08],"1mq8slc":[4,58.58,66.82],"1olnq6x":[4,67.32,74.76],"1rkwg45":[4,75.26,80.7],"1ubxqos":[4,81.2,92.24],"1w4hhp5":[4,92.74,96.82],"2cz693":[4,97.32,103.64],"57q7tk":[4,104.14,114.38],"7h7eqz":[4,114.88,124.16],"8hcnta":[4,124.66,131.38],"b0f1gc":[4,131.88,138.2],"cmzuix":[4,138.7,145.1],"fhr3nu":[4,145.6,152.08],"h5k2fl":[4,152.58,159.14],"k0kk7h":[4,159.64,165.72],"lpqq0j":[4,166.22,173.64],"nroqz3":[4,174.14,184.14],"qeu66l":[4,184.64,188.24],"ry70do":[4,188.74,196.42],"t4myu9":[4,196.92,200.52],"u2prpn":[4,201.02,208.14],"vzmy6i":[4,208.64,211.76],"ydqi2y":[4,212.26,217.22],"12itntt":[5,0.5,5.54],"15fno7n":[5,6.04,11.0],"16ao4nn":[5,11.5,17.039],"18ij4sg":[5,17.539,25.379],"1b43qgq":[5,25.879,33.159],"1eipdod":[5,33.659,37.739],"1iusu6z":[5,38.239,45.279],"1kzyna0":[5,45.779,50.659],"1n6xvrs":[5,51.159,61.959],"1p8l0gw":[5,62.459,66.139],"1rtlijb":[5,66.639,71.119],"1ueoj9c":[5,71.619,80.819],"1wx15em":[5,81.319,88.359],"2vbyzq":[5,88.859,93.179],"5god4f":[5,93.679,97.439],"7vap6a":[5,97.939,105.219],"9hwvm8":[5,105.719,114.919],"b2oaon":[5,115.419,119.419],"ders3i":[5,119.919,129.999],"fsc73i":[5,130.499,139.859],"hw5523":[5,140.359,144.519],"k3f1f5":[5,145.019,151.179],"lv31cv":[5,151.679,155.199],"ouptm4":[5,155.699,165.139],"qtb5xe":[5,165.639,171.239],"savt21":[5,171.739,183.339],"t4t10h":[5,183.839,190.159],"u8vw7c":[5,190.659,197.139],"w4baoq":[5,197.639,204.359],"ynxjw9":[5,204.859,210.539]};const AUD=new Set(["rn0c9k", "1hdxgax", "1c9orn6", "1yio4v7", "1u5flp6", "1yod4de", "gj2skj", "11si71a", "cz7hwm", "ezn606", "10tetmv", "194t727", "kfcv9x", "1g847dz", "p96692", "k9w289", "1q8gtms", "1lmg0ev", "9exbyt", "1bcgyx6", "29gyi", "17wsode", "1dgd1jl", "y1ifen", "1xonp5", "1nlglz8", "bjjmj6", "p6wirl", "n2mfo0", "1tyv3bg", "1vznvqg", "npn248", "13885zo", "127mqv0", "1wlajnp", "ivas07", "36vwee", "fsosba", "p28s48", "1ou55qp", "xibjgy", "125ih8r", "izfg19", "1yshpnm", "l95gkp", "t0k2g6", "7wbzcw", "1hra8cq", "1vnm66t", "2wd298", "ntly7n", "1eailp6", "1sp2wkb", "7bz4n5", "ttf407", "s56cjk", "4a51ln", "1jusb78", "cg607j", "1r64j5h", "bc0suu", "17o0s16", "1xoqyn2", "1wutm5z", "pydt4g", "11c0lbb", "gyvd46", "12g4br6", "tl0q31", "140bttl", "7eo9cc", "g5sxi3", "juzrhi", "11vikav", "1685qij", "qdhmf6", "1klnwvt", "2ru2ry", "l2cdy0", "1furfjw", "1xxj48q", "1t7z1kw", "1klhe9p", "1bf0ysv", "1fsfkrn", "15znhr4", "4ecvsh", "whlg8k", "1x560ic", "12k6imx", "6newzp", "ptwsuc", "1lorh2h", "pj8tuo", "pbrpva", "n0ezom", "1et5uc0", "1hw1kg3", "1247q2r", "1igvyrd", "2qvftr", "hitmpi", "49r45b", "17p5zb1", "1hh7ymq", "69tpp", "1omxjsx", "4f113b", "10kc7f2", "tdm6yw", "m3xwfu", "1dyt51x", "3p305u", "1mp7bb3", "1hgeqym", "1n5vhjb", "1qm4xya", "1c8ibpq", "en4z42", "pr6dk9", "1z0o9a7", "1jvn0s7", "1jssac3", "1j5x94b", "1qdu8je", "14k4lgl", "1dhmu4b", "1pvpxh6", "1p1i9xd", "14qb5rh", "vtkc9b", "1en1hmu", "621eua", "17v4gz5", "137gljf", "1bwblpr", "pakxv8", "1e71vvt", "dv3jbt", "1aayj8l", "5qnsiw", "1mhlgdz", "1jij7d6", "1wbapgw", "70nu96", "g03uj4", "z2lsk0", "16taia0", "169g4vx", "12n8fue", "1qtl5pa", "14dnvfa", "wn85js", "11k97bp", "1yp5dys", "xr7id3", "16ah605", "4j9t2p", "ox09i2", "vfyw4", "16sllf3", "hivs3x", "g0jgtl", "u2p89v", "13bscxa", "z96x1m", "1peiqb2", "zbr8mj", "10r84kz", "1s7gtbq", "dt4nt7", "1yhz4gz", "zahy27", "1vdjfbk", "1m46y9r", "1lgbm53", "1chr8os", "1ie0ds8", "1xajm72", "2bg8u2", "it3gx4", "1warzto", "mink05", "5otsgv", "11ycak8", "sp4g26", "6sugqn", "1dihnby", "dv1h7v", "12wg6e3", "5qmoww", "t188zo", "arth0z", "hn7ywh", "1axjosd", "1v4nzb2", "e4tgin", "1izo9cw", "s9yy4w", "xekcga", "1fimfwf", "3tj7f4", "15jbg9r", "14fpg9z", "d2v1sx", "1pfkpn4", "f6zglm", "4tdq5i", "1vos7pl", "b0ynyl", "1bakred", "tgo17s", "8q2w6g", "v4p7rn", "bql8o1", "8gywfc", "721poe", "ckp24e", "6gq3le", "17uxer9", "1wn1ht7", "15rrrts", "1jwytcn", "111np2g", "1iiim3m", "12dcehs", "1kyk1d3", "134ufz1", "14nwkpc", "61orbu", "edmazv", "f84ucf", "1xovhqg", "1dgwieh", "dixy3m", "lvlf3j", "11dh1le", "w8jy1j", "1t9dedr", "195vy9b", "91fi0j", "kzd6c0", "1gyiuxf", "zdxau6", "hhr0k2", "iq3ziz", "12i0hi2", "1uxa9ms", "sfo9xz", "fy1a3", "1vx3lfl", "qp24vv", "1qwii5f", "10ielt8", "16b7ukc", "e2e823", "tbiuke", "1pm6ceg", "1qk5lwr", "1r2w6jm", "7gvn7k", "1dgejt2", "2bbwb7", "tfaehj", "1fu5kqb", "1pi1vrk", "mafaqc", "1cllofb", "eiscmu", "zjhlat", "ko5gz8", "lzzhg3", "bltbgk", "l5k1vv", "8f5al2", "6ltnrt", "10uhsjn", "14k26f9", "10vnzcr", "1wdk18b", "1ia267s", "11zjrq2", "zlnmyo", "id4l2o", "938mrr", "1ou980h", "tducts", "1noeasz", "16pn7yv", "gccfr0", "1s1vwg9", "zp4vph", "5sou7c", "1pmnm6m", "pk8yxi", "4bw69u", "1duyh5a", "1ki034s", "mpi2qo", "1we0puc", "3t19i3", "w8nnqu", "1dpge3w", "1b35suy", "xzjjto", "1xmqn11", "1u2vgmv", "1trdhd8", "58lkmv", "ilo1e9", "zzseq6", "1f850br", "ogcw9o", "754ldk", "8z3lnl", "1vcgmp", "m1x26v", "r2qe1h", "iwoyso", "on82lh", "108mokv", "13k0ylt", "1tgtaok", "2jl7pv", "n5ovc3", "lx68x2", "12l44qa", "chcfhx", "1fgiu4i", "8r0h2g", "i0a1zv", "1a29qoo", "1912que", "bjjfev", "i1adl5", "4f16ha", "13t9uey", "1dfe9bo", "1culf09", "nroqz3", "l7wxgk", "dlj9lm", "18ij4sg", "3w9eec", "16dsh7t", "1cylhhh", "w8c9ml", "1d6hq7z", "vp1v4n", "szzuif", "1v8dphu", "ders3i", "lpqq0j", "1glrvmc", "dx3i5s", "h45azy", "uvynhz", "9o0uny", "z5oyj", "1pxcnjh", "w4baoq", "8hcnta", "tz9k1g", "1wx15em", "cmzuix", "tiv1c6", "1m94svi", "6smrgp", "u2prpn", "11n0ue3", "7gguh7", "vd0ref", "tf0hew", "awlz0f", "rlioq0", "1b43qgq", "145utp0", "1ri5r5v", "17w61oh", "1bmi5r9", "r493gy", "ry70do", "qbjpzi", "143qld6", "1rkwg45", "11b9cuw", "j87gb2", "fhr3nu", "1kzyna0", "ramtq7", "pr39g9", "15psbgh", "sso8wj", "qtb5xe", "65fbyj", "1gsi5ap", "1k0lr5m", "ynxjw9", "1olnq6x", "1rtlijb", "13myonk", "1ngz0l1", "1v69ey3", "19yyhg2", "1t6ua90", "14hl2m3", "1ty4ted", "fsc73i", "89ph2e", "ipaylj", "162dd8v", "fxkmqj", "lv31cv", "1vkzltz", "7vap6a", "1iusu6z", "c2azw9", "15hey7f", "iwdx44", "1yv1a51", "1c4952p", "1ueoj9c", "8104uc", "t4myu9", "1m74rbh", "12itntt", "zj1vf1", "1h9uisy", "xvd32", "15n0lqq", "57q7tk", "1femooy", "2cz693", "1eh4u0w", "so1g7k", "1ohqj6", "qv3ne6", "14yau7j", "1hms7tk", "1kxs7jk", "1qz1l8p", "ouptm4", "9hwvm8", "tmp5dp", "1nbuu1w", "yrgwex", "1a0b5b0", "mcd1g8", "macljq", "10joxom", "2vbyzq", "hw5523", "li8nje", "1mfray5", "zdie43", "1a6w765", "j94iyd", "k0kk7h", "bejlas", "p3oi15", "16f9vnj", "3pet43", "apb33d", "11345k", "kaay78", "acpfo0", "smvrai", "1k4b0rm", "1yh6fk6", "1n6xvrs", "pljwv8", "16ao4nn", "17s5hot", "vzmy6i", "fe0akr", "1ubxqos", "logns", "1eipdod", "b0f1gc", "x150gj", "7h7eqz", "1256wfa", "6cdwzu", "1nia8ls", "1jczdks", "x2vk08", "gmcp0k", "80p1tp", "vc8syl", "savt21", "1p8l0gw", "m8ez2t", "ydqi2y", "15wfwad", "5god4f", "bhgewx", "42v69v", "1mq8slc", "1pt5cpu", "t4t10h", "1vbxo2r", "1w4hhp5", "1s89r8s", "qeu66l", "b2oaon", "15fno7n", "1acqwcc", "1t8d6ur", "1md23gn", "cgyb3p", "u8vw7c", "gjwc94", "19hqg69", "16rekq3", "8a1hho", "m3eby2", "1kzho37", "1xnuyxd", "4dqjt4", "e1a560", "k3f1f5", "h5k2fl"]);
 const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(36);};
 let aud=null;
 const VOZ={narrador:{p:1,r:1.02,g:'f'},elif:{p:1,r:1,g:'f'},dariush:{p:.75,r:.9,g:'m'},rania:{p:1.15,r:1.02,g:'f'},mehmet:{p:.9,r:1,g:'m'},abuhaidar:{p:.7,r:.88,g:'m'},salim:{p:.85,r:.95,g:'m'},vargas:{p:1.05,r:1.12,g:'m'}};
@@ -1629,7 +1638,7 @@ function act(h){
   if(v==='usar'){
     if(!S.sel){narr('Primeiro escolha um item do inventário.');return;}
     const it=S.sel;S.sel=null;renderInv();setHover('');
-    if(h.falar){const c=CHARS[h.falar];if(c.usar&&c.usar[it]){openDialog(h.falar,{q:'(Você mostra: '+ITEMS[it].nome+')',a:c.usar[it].a,set:c.usar[it].set});}
+    if(h.falar){const c=CHARS[h.falar];if(c.usar&&c.usar[it]){S.flags['usou_'+it]=1;save();openDialog(h.falar,{q:'(Você mostra: '+ITEMS[it].nome+')',a:c.usar[it].a,set:c.usar[it].set});}
       else narr(G_PESSOA[Math.floor(Math.random()*G_PESSOA.length)]);}
     else narr(G_USAR[Math.floor(Math.random()*G_USAR.length)]);
   }
@@ -2063,6 +2072,27 @@ function gatoCurio(){
   const k='cur_'+S.loc,i=(S.flags[k]||0)%lst.length;S.flags[k]=i+1;save();
   gatoBal(lst[i],lst[i],[['gbCur','Mais curiosidades'],['gbMais','Me dá uma dica']]);
 }
+/* a dica do Cometa leva em conta o que já foi pego ou usado */
+let FONTE=null;
+function fontePista(k){
+  if(!FONTE){FONTE={};const has=(t,p)=>JSON.stringify(t||'').includes('{{'+p+'|');
+    for(const p in PISTAS){const f={doc:null,usar:null,fala:false};
+      for(const c in CHARS){const C=CHARS[c];if(has(C.intro,p)||C.op.some(o=>has(o.a,p)))f.fala=true;for(const u in (C.usar||{}))if(has(C.usar[u],p))f.usar=[u,c];}
+      for(const i in ITEMS)if(has(ITEMS[i],p))f.doc=i;
+      FONTE[p]=f;}}
+  return FONTE[k];}
+const nomeItem=i=>{const n=ITEMS[i].nome;return n[0].toLowerCase()+n.slice(1);};
+const ONDE_JA={
+  usar:(i,c)=>`Você já pegou o item ${nomeItem(i)}. Agora escolha Usar, toque nele no inventário e depois em ${CHARS[c].nome}.`,
+  usou:(i,c)=>`Você já mostrou o item ${nomeItem(i)} para ${CHARS[c].nome}. Mostre de novo e toque no trecho azul da resposta pra anotar.`,
+  doc:i=>`Você já pegou o item ${nomeItem(i)}. Escolha Olhar, toque nele no inventário e anote o trecho azul.`};
+function ondeAgora(k){
+  const f=fontePista(k),base=PISTAS[k].onde;if(!f||f.fala)return base;
+  if(f.usar){const [i,c]=f.usar;if(S.inv[i])return S.flags['usou_'+i]?ONDE_JA.usou(i,c):ONDE_JA.usar(i,c);}
+  if(f.doc&&S.inv[f.doc])return ONDE_JA.doc(f.doc);
+  return base;}
+function ondeVariantes(k){const f=fontePista(k),v=[PISTAS[k].onde];if(!f||f.fala)return v;
+  if(f.usar)v.push(ONDE_JA.usar(...f.usar),ONDE_JA.usou(...f.usar));if(f.doc)v.push(ONDE_JA.doc(f.doc));return v;}
 function gatoDica(semCurio){
   let fala,txt,mais=false;
   const sc=S.scene&&scene();
@@ -2075,7 +2105,7 @@ function gatoDica(semCurio){
       livres=sc.locais.filter(l=>!locBloqueio(l)).flatMap(l=>locPistas(l)),
       miss=[...miss0.filter(k=>aqui.includes(k)),...miss0.filter(k=>!aqui.includes(k)&&livres.includes(k)),...miss0.filter(k=>!aqui.includes(k)&&!livres.includes(k))];
     if(miss.length){const pool=miss0.some(k=>aqui.includes(k))?miss.filter(k=>aqui.includes(k)):miss,k=pool[gatoI%pool.length];gatoI++;mais=miss.length>1;
-      fala=gpref(k)+' '+PISTAS[k].onde; // a parte falada é sempre a mesma (uma gravação por pista)
+      fala=gpref(k)+' '+ondeAgora(k); // a parte falada é sempre a mesma (uma gravação por pista)
       txt=`Faltam ${miss.length} ${miss.length>1?'pistas':'pista'} pra conclusão. ${aqui.includes(k)?'':'Aqui você já achou tudo; use Mudar de lugar. '}${fala}`;}
     else{const ext=scenePistas(sc.id).filter(k=>!S.pistas[k]&&!PISTAS[k].falsa);
       if(S.done[sc.id]){fala='Esse capítulo já era, tá completo. Volta pro atlas e segue a expedição.';txt=fala;}
@@ -2202,27 +2232,55 @@ function acaoBox(l){
   return {x0,y0,x1,y1};}
 /* paisagem grande (margem, montanha, lago...) não puxa a câmera: a área de toque dela é recortada para caber na área segura */
 const hsGrande=h=>!h.falar&&!h.egg&&(h.r[2]*h.r[3]>16000||h.r[2]>190||h.r[3]>150);
-let CAM=null;
+let CAM=null,CAMV=null;const MQ_PE=matchMedia('(orientation:portrait) and (max-width:820px)');
 function mkPos(h,r){const [x,y,w,hh]=r;const big=w*hh>30000;return [big?x+26:x+w/2,h.falar?y-6:big?y+18:y-8];}
 function camRecorta(){
-  const l=loc();app.querySelectorAll('.stage .hs').forEach(e=>{const h=l.hs.find(x=>x.id===e.dataset.h);if(!h)return;let [x,y,w,hh]=h.r;
-    if(CAM){const m=6,x0=Math.max(x,CAM.x0+m),y0=Math.max(y,CAM.y0+m),x1=Math.min(x+w,CAM.x1-m),y1=Math.min(y+hh,CAM.y1-m);
-      if(x1-x0>=24&&y1-y0>=20){x=x0;y=y0;w=x1-x0;hh=y1-y0;}}
+  const l=loc(),C=CAM||CAMV;app.querySelectorAll('.stage .hs').forEach(e=>{const h=l.hs.find(x=>x.id===e.dataset.h);if(!h)return;let [x,y,w,hh]=h.r;
+    if(C){const m=6,x0=Math.max(x,C.x0+m),y0=Math.max(y,C.y0+m),x1=Math.min(x+w,C.x1-m),y1=Math.min(y+hh,C.y1-m);
+      if(x1-x0>=24&&y1-y0>=20){x=x0;y=y0;w=x1-x0;hh=y1-y0;}
+      else{/* fora do quadro: vira um alvo pequeno na borda, onde fica o marcador */
+        const cx=Math.max(C.x0+20,Math.min(C.x1-20,x+w/2)),cy=Math.max(C.y0+20,Math.min(C.y1-20,y+hh/2));x=cx-16;y=cy-16;w=32;hh=32;}}
     e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',w);e.setAttribute('height',hh);
-    const [cx,cy]=mkPos(h,[x,y,w,hh]),ccx=CAM?Math.max(CAM.x0+16,Math.min(CAM.x1-16,cx)):cx,ccy=CAM?Math.max(CAM.y0+16,Math.min(CAM.y1-16,cy)):cy;
+    const [cx,cy]=mkPos(h,[x,y,w,hh]),ccx=C?Math.max(C.x0+16,Math.min(C.x1-16,cx)):cx,ccy=C?Math.max(C.y0+16,Math.min(C.y1-16,cy)):cy;
     app.querySelectorAll(`.stage [data-m="${h.id}"]`).forEach(g=>g.setAttribute('transform',`translate(${ccx},${ccy})`));});}
+function camEspelho(sv){
+  const im=sv.querySelector('image.px');if(!im||sv.querySelector('#espelho'))return;
+  const M=['-1 0 0 1 0 0','-1 0 0 1 1600 0','1 0 0 -1 0 900','1 0 0 -1 0 0','-1 0 0 -1 0 900','-1 0 0 -1 1600 900','-1 0 0 -1 0 0','-1 0 0 -1 1600 0'];
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='espelho';g.setAttribute('aria-hidden','true');
+  g.innerHTML=M.map(m=>`<image href="${im.getAttribute('href')}" x="0" y="0" width="800" height="450" preserveAspectRatio="none" transform="matrix(${m})" style="image-rendering:pixelated"/>`).join('');
+  im.parentNode.insertBefore(g,im);}
 function camAjusta(){
   const sv=$('.stage');if(!sv)return;
-  if(!camOn()){sv.setAttribute('viewBox','0 0 800 450');CAM=null;camRecorta();return;}
-  const z=safePx(),k=Math.max(z.W/800,z.H/450),vw=z.W/k,vh=z.H/k,a=acaoBox(loc());
-  const cx=(a.x0+a.x1)/2,cy=(a.y0+a.y1)/2,sx=(z.L+z.R)/2/k,sy=(z.T+z.B)/2/k;
-  const vx=Math.max(0,Math.min(800-vw,cx-sx)),vy=Math.max(0,Math.min(450-vh,cy-sy));
+  if(!camOn()){CAM=null;
+    /* celular em pé: o cenário ocupa a largura toda e mostra só a faixa onde a ação acontece (sem cortar ninguém) */
+    if(document.body.classList.contains('cena')&&MQ_PE.matches){
+      const b=acaoBox(loc());let x0=Math.max(0,b.x0-10),x1=Math.min(800,b.x1+10),y0=Math.max(0,b.y0-30),y1=Math.min(450,b.y1+8);
+      if((x1-x0)/(y1-y0)<1.25){const c=(y0+y1)/2,h=(x1-x0)/1.25;y0=Math.max(0,c-h/2);y1=Math.min(450,y0+h);}
+      sv.setAttribute('viewBox',`${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1-x0).toFixed(1)} ${(y1-y0).toFixed(1)}`);
+      const w=sv.parentNode.clientWidth||sv.getBoundingClientRect().width;
+      sv.style.width='100%';sv.style.aspectRatio='auto';sv.style.height=Math.round(w*(y1-y0)/(x1-x0))+'px';
+      CAMV={x0,x1,y0,y1};}
+    else{sv.setAttribute('viewBox','0 0 800 450');sv.style.height='';sv.style.aspectRatio='';CAMV=null;}
+    camRecorta();return;}
+  CAMV=null;sv.style.height='';sv.style.aspectRatio='';
+  camEspelho(sv);
+  /* tudo medido no próprio desenho (no iPhone a altura da janela nem sempre bate com a área do cenário) */
+  const SR=sv.getBoundingClientRect(),W=SR.width||innerWidth,H=SR.height||innerHeight,z0=safePx();
+  const zL=z0.L-SR.left,zR=z0.R-SR.left,zT=z0.T-SR.top,zB=z0.B-SR.top,a=acaoBox(loc());
+  a.y0-=24;a.x0-=6;a.x1+=6;a.y1+=2; /* folga para os marcadores sobre as cabeças */
+  const kc=Math.max(W/800,H/450),kf=Math.min((zR-zL)/(a.x1-a.x0),(zB-zT)/(a.y1-a.y0)),k=Math.min(kc,kf),vw=W/k,vh=H/k;
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  /* centraliza a ação na área segura; encosta na imagem quando dá; nunca deixa a ação sair da área segura */
+  const posi=(c0,c1,s0,s1,tam,img)=>{let v=(c0+c1)/2-(s0+s1)/2/k;v=cl(v,Math.min(0,img-tam),Math.max(0,img-tam));return cl(v,c1-s1/k,c0-s0/k);};
+  const vx=posi(a.x0,a.x1,zL,zR,vw,800),vy=posi(a.y0,a.y1,zT,zB,vh,450);
   sv.setAttribute('viewBox',`${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
-  CAM={k,vx,vy,x0:vx+z.L/k,x1:vx+z.R/k,y0:vy+z.T/k,y1:vy+z.B/k};camRecorta();}
-addEventListener('resize',()=>{if($('.stage')){camAjusta();if(typeof placePlayer==='function')placePlayer();}});
-renderScene=(o=>function(...a){const r=o.apply(this,a);camAjusta();marcaNovos();const n=$('#narr');if(n&&!n.classList.contains('vazio'))narrPos(n,n.classList.contains('fala'));return r;})(renderScene);
+  CAM={k,vx,vy,x0:vx+zL/k,x1:vx+zR/k,y0:vy+zT/k,y1:vy+zB/k};camRecorta();}
+const camDeNovo=()=>{if($('.stage')){camAjusta();if(typeof placePlayer==='function')placePlayer();}};
+addEventListener('resize',camDeNovo);addEventListener('orientationchange',()=>{[120,400,900].forEach(t=>setTimeout(camDeNovo,t));});
+if(window.visualViewport)visualViewport.addEventListener('resize',camDeNovo);
+renderScene=(o=>function(...a){const r=o.apply(this,a);marcaBotao();camAjusta();marcaNovos();const n=$('#narr');if(n&&!n.classList.contains('vazio'))narrPos(n,n.classList.contains('fala'));return r;})(renderScene);
 /* o explorador só anda dentro da área segura */
-walkTo=(o=>function(x,y,done){if(CAM){x=Math.max(CAM.x0+28,Math.min(CAM.x1-28,x));y=Math.min(y,CAM.y1);}return o.call(this,x,y,done);})(walkTo);
+walkTo=(o=>function(x,y,done){const C=CAM||CAMV;if(C){x=Math.max(C.x0+28,Math.min(C.x1-28,x));y=Math.min(y,C.y1);}return o.call(this,x,y,done);})(walkTo);
 /* balões de fala presos à área segura */
 narrPos=(o=>function(n,who){
   if(!CAM&&camOn())camAjusta();
@@ -2245,7 +2303,7 @@ renderInv=(o=>function(...a){const r=o.apply(this,a);marcaNovos();return r;})(re
 openDoc=(o=>function(k,...a){S.flags['iv_'+k]=1;save();const r=o.call(this,k,...a);marcaNovos();return r;})(openDoc);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#inv .item');if(b&&S.verb==='usar'){S.flags['iv_'+b.dataset.i]=1;save();setTimeout(marcaNovos,0);}},true);
 /* posição salva de versões antigas: traz o explorador para dentro do chão atual e da área segura */
-curPos=(o=>function(){const p=o();const l=loc();let x=p.x,y=Math.min(l.walk[1],Math.max(l.walk[0],p.y));if(CAM)x=Math.max(CAM.x0+28,Math.min(CAM.x1-28,x));return {...p,x,y};})(curPos);
+curPos=(o=>function(){const p=o();const l=loc();let x=p.x,y=Math.min(l.walk[1],Math.max(l.walk[0],p.y));const C=CAM||CAMV;if(C)x=Math.max(C.x0+28,Math.min(C.x1-28,x));return {...p,x,y};})(curPos);
 /* respostas genéricas (gravadas) para combinações que não fazem nada */
 const G_NADA=['Nada responde. Melhor conversar com gente de verdade.','Silêncio total. Isso aí não fala.'];
 const G_PESSOA=['A pessoa olha para o objeto e não entende o que você quer.','Hmm, isso não parece interessar a essa pessoa.'];
@@ -2253,6 +2311,19 @@ const G_USAR=['Isso não adianta nada aqui.','Não funciona. Tente outra combina
 
 /* a classe "cena" do body às vezes chega depois do primeiro desenho do lugar: quando ela muda, reajusta câmera e balão */
 new MutationObserver(()=>{const on=camOn();if(on===!!CAM)return;camAjusta();const n=$('#narr');if(n&&!n.classList.contains('vazio'))narrPos(n,n.classList.contains('fala'));}).observe(document.body,{attributes:true,attributeFilter:['class']});
+
+/* objetos clicáveis desenhados como pixel art recortada (fundo transparente), no mesmo estilo dos cenários */
+const ITEM_IMG={"h_carta": [200.7, 325.7, 46.7, 33.3], "h_quadro": [125.8, 189.0, 108.3, 115.0], "h_folh": [584.0, 300.0, 30.0, 25.0], "h_pluv": [428.5, 304.0, 20.0, 70.0], "h_sat": [358.4, 260.7, 43.3, 33.3], "h_cart": [222.8, 284.3, 28.3, 16.7], "h_cad": [329.1, 340.7, 31.7, 23.3]};
+SCENES.forEach(s=>s.locais.forEach(l=>l.hs.forEach(h=>{const r=ITEM_IMG[h.id];if(!r)return;const [x,y,w,hh]=r;
+  h.art=`<image class="px" href="arte/itens/${h.id}.png" x="${x}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="none" style="image-rendering:pixelated"/>`;
+  const p=4;h.r=[Math.round(x-p),Math.round(y-p),Math.round(w+2*p),Math.round(hh+2*p)];})));
+
+/* marcadores clicáveis: um toque no marcador vale como toque no objeto ou na pessoa */
+function marcaBotao(){app.querySelectorAll('.stage .mk').forEach(m=>{if(!m.querySelector('.hit'))m.insertAdjacentHTML('afterbegin','<circle class="hit" r="19"/>');});}
+app.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('.stage .mk');if(!m)return;
+  const r=app.querySelector(`.stage .hs[data-h="${m.dataset.m}"]`);if(r&&r.onclick){e.stopPropagation();r.onclick(e);}},true);
+
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='girarOk')setTimeout(()=>{if($('.stage'))camAjusta();},50);});
 
 /* ---------- OVOS DE PÁSCOA: mesma imagem e mecânica do jogo de história. Cada curiosidade escondida é um ovo em pixel art que brilha e some da cena depois de aberto ---------- */
 const OVO_COR=[['#f4d35e','#e4572e','#fff8e1'],['#7fd1ae','#3a6ea5','#fff8e1'],['#f6a6c1','#8e4585','#fff8e1'],['#9ad1f5','#e4572e','#fff8e1'],['#c9a0ff','#2f7a3a','#fff8e1'],['#ffb86b','#3a6ea5','#fff8e1']];
